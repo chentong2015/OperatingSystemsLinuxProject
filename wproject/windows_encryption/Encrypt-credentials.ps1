@@ -214,8 +214,7 @@ function Invoke-OpenSSL {
         }
 
         return $StdOut
-    }
-    finally {
+    } finally {
         if ($null -ne $Process) {
             $Process.Dispose()
         }
