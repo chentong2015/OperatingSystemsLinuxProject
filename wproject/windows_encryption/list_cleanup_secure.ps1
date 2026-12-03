@@ -22,7 +22,7 @@
 # ---------------------------------------------------------------------------
 
 # ============================ EDIT THIS ======================================
-$DELETION_DIR="./"
+$DELETION_DIR="C:\Users\chent5\Downloads\WLM\cleanup"
 # folder containing the actual data files to search/delete
 # (this is different from the secure creds folder used by run_sql_secure.ps1)
 # =============================================================================
