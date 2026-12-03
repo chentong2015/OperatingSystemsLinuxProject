@@ -53,6 +53,16 @@ $KEY_FILE = Join-Path $TargetDir ".cleanup.key"
 $PLAINTEXT_CREDS = Join-Path $TargetDir "sqlserver_cred"
 
 
+# Check whether OpenSSL is installed and available in PATH.
+$OpenSSLCommand = Get-Command openssl -CommandType Application -ErrorAction SilentlyContinue
+if ($null -eq $OpenSSLCommand) {
+    Write-Host ""
+    Write-Host "ERROR: OpenSSL is not installed or not found in PATH."
+    Write-Host "Please install OpenSSL and add its installation directory to the PATH environment variable."
+    Write-Host "Download: https://slproweb.com/products/Win32OpenSSL.html"
+    exit 1
+}
+
 # ============================================================================
 # Helper 1: Detect operating system
 # Compatible with Windows PowerShell 5.1 and PowerShell 7
