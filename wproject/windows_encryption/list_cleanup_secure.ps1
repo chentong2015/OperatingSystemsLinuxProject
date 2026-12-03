@@ -22,9 +22,9 @@
 # ---------------------------------------------------------------------------
 
 # ============================ EDIT THIS ======================================
-# The folder containing the actual data files to search/delete (e.g. <shared-drive.location>/work/db/).
+# The folder containing the actual data files to search/delete.
 # It is different from the $BASE_DIR folder used by Encrypt-credentials.ps1 and run_sql_secure.ps1
-$DELETION_DIR="C:\Users\chent5\Downloads\WLM\cleanup"
+$DELETION_DIR="<shared-drive.location>/work/db/"
 # =============================================================================
 
 $ErrorActionPreference = "Stop"
