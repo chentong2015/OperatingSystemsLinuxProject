@@ -66,6 +66,7 @@ if (-not [System.IO.Path]::IsPathRooted($SqlFile)) {
 $SqlFile = [System.IO.Path]::GetFullPath($SqlFile)
 
 Write-Host "=== run_sql_secure: starting (script: $([System.IO.Path]::GetFileName($SqlFile))) ==="
+
 # --- Check encrypted credentials and key ---
 if (-not (Test-Path -LiteralPath $CREDS_ENC_FILE -PathType Leaf) -or -not (Test-Path -LiteralPath $KEY_FILE -PathType Leaf)) {
     Write-Error "Encrypted credentials not found."
@@ -154,11 +155,10 @@ try {
     }
 
     Write-Host "Credentials decrypted successfully."
-    Write-Host "Connecting to SQL Server: $SqlServerDbSrv"
-    Write-Host "Database: $SqlServerDb"
+    Write-Host "Connecting to SQL Server: $SqlServerDb"
+    Write-Host "Database: $SqlServerDbSrv"
     Write-Host "User: $SqlServerUser"
     Write-Host "Certificate: $TrustServerCertificate"
-    Write-Host "Password: $SqlServerPass"
 
     if (-not (Test-Path -LiteralPath $SqlFile -PathType Leaf)) {
         Write-Error "Error: SQL file '$SqlFile' not found."
