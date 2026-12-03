@@ -14,8 +14,7 @@
 #   1. You are prompted ONCE for the DB password (hidden input, not echoed).
 #   2. A random 256-bit master key is generated and stored in a key file
 #      (.cleanup.key) readable ONLY by the service account (chmod 400).
-#      If a key file already exists, it is reused (existing ciphertext
-#      created with it remains valid).
+#      If a key file already exists, it is reused (existing ciphertext created with it remains valid).
 #   3. The credentials (user / pass / host / service) are encrypted with AES-256-CBC
 #      using that key, and written to .sqlserver_creds.enc (chmod 400).
 #   4. The original plaintext .sqlserver_creds (if any) is securely removed.
