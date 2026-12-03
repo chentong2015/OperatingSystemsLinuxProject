@@ -36,6 +36,7 @@ param(
 )
 
 # ============================ EDIT THIS ======================================
+# This MUST be identical to the BASE_DIR value configured in run_sql_secure.ps1
 $BASE_DIR = "./"
 # =============================================================================
 
