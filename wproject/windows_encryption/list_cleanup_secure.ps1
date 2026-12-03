@@ -1,5 +1,3 @@
-$ErrorActionPreference = "Stop"
-
 # list_cleanup_secure.ps1
 # ---------------------------------------------------------------------------
 # Reads the query results already produced by run_sql_secure.ps1 and deletes
@@ -12,29 +10,35 @@ $ErrorActionPreference = "Stop"
 #   - run_sql_secure.ps1  -> securely gets data OUT of the database
 #   - list_cleanup_secure.ps1 -> acts on that data (file cleanup)
 #
-# Typical usage (two separate steps, run in sequence):
-#   ./run_sql_secure.ps1 find_files_to_delete.sql /secure/db_creds/sql_output.log
-#   ./list_cleanup_secure.ps1 /secure/db_creds/sql_output.log
 #
-# Usage:
+# Usage (Step #3):
 #   ./list_cleanup_secure.ps1 [output_file]
 #   [output_file] defaults to "sql_output.log" in the current directory if omitted,
 #   but it is strongly recommended to always pass the exact same path you gave to run_sql_secure.ps1 as its output_file argument.
 #
+# Example:
+#   ./run_sql_secure.ps1 find_files_to_delete.sql /secure/db_creds/sql_output.log
+#   ./list_cleanup_secure.ps1 /secure/db_creds/sql_output.log
 # ---------------------------------------------------------------------------
 
 # ============================ EDIT THIS ======================================
-$BASE_DIR="./"
+$DELETION_DIR="./"
 # folder containing the actual data files to search/delete
-# (this is DIFFERENT from the secure creds folder used by run_sql_secure.ps1)
+# (this is different from the secure creds folder used by run_sql_secure.ps1)
 # =============================================================================
+
+$ErrorActionPreference = "Stop"
 
 $OUTPUT_FILE = if ($args.Count -gt 0) { $args[0] } else { "sql_output.log" }
 $DELETED_FILES_LOG = "deleted_files.log"
 
-if ($BASE_DIR -eq "./") {
-    Write-Host "ERROR: BASE_DIR has not been configured."
-    Write-Host "Edit the BASE_DIR line near and set it to the folder containing the data files (<shared-drive.location>/work/db/)."
+if ($DELETION_DIR -eq "./") {
+    Write-Host "ERROR: DELETION_DIR has not been configured."
+    Write-Host "Edit the DELETION_DIR line near and set it to the folder containing the data files (<shared-drive.location>/work/db/)."
+    exit 1
+}
+if (-not (Test-Path -LiteralPath $DELETION_DIR -PathType Container)) {
+    Write-Error "DELETION_DIR does not exist: $DELETION_DIR"
     exit 1
 }
 
@@ -84,9 +88,9 @@ foreach ($fileLine in [System.IO.File]::ReadLines($OUTPUT_FILE)) {
     # Convert filename to lowercase for case-insensitive matching
     $fileLower = $file.ToLowerInvariant()
     if ($fileLower -match '^#?.*\.(xlsx|kz)$') {
-        # Search for the file in BASE_DIR and all subdirectories
+        # Search for the file in DELETION_DIR and all subdirectories
         try {
-            $foundFiles = @(Get-ChildItem -LiteralPath $BASE_DIR -File -Recurse | Where-Object { $_.Name -ceq $file })
+            $foundFiles = @(Get-ChildItem -LiteralPath $DELETION_DIR -File -Recurse | Where-Object { $_.Name -ceq $file })
         } catch {
             $foundFiles = @()
         }
@@ -95,7 +99,7 @@ foreach ($fileLine in [System.IO.File]::ReadLines($OUTPUT_FILE)) {
             Write-Host "File not found in directory or subdirectories: $file"
 
             # Try the original location as fallback
-            $full_path = Join-Path -Path $BASE_DIR -ChildPath $file
+            $full_path = Join-Path -Path $DELETION_DIR -ChildPath $file
             if (IsAlreadyDeleted $full_path) {
                 Write-Host "Already deleted previously: $full_path"
             } else {

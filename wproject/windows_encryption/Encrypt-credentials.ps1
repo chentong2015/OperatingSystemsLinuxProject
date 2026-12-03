@@ -1,4 +1,3 @@
-
 # Encrypt-credentials.ps1
 # ---------------------------------------------------------------------------
 # ONE-TIME SETUP SCRIPT (run interactively, once, by an admin).
@@ -27,11 +26,13 @@
 # These two scripts must always agree on where the encrypted credentials live.
 # If they point to different folders, the credentials will be created in one place and never found in the other.
 #
-# Usage (run once, as the account that will later run scheduled DB scripts):
-#   chmod 700 Encrypt-credentials.ps1
+#
+# Usage (Step #1):
+# Run once, as the account that will later run scheduled DB scripts:
 #   ./Encrypt-credentials.ps1              # uses BASE_DIR below
 #   ./Encrypt-credentials.ps1 /some/path   # optional: override BASE_DIR for this run only
 # ----------------------------------------------------------------------------------------
+
 param(
     [string]$TargetDir
 )
@@ -50,6 +51,7 @@ if ([string]::IsNullOrEmpty($TargetDir)) {
 $CREDS_ENC_FILE = Join-Path $TargetDir "sqlserver_cred.enc"
 $KEY_FILE = Join-Path $TargetDir ".cleanup.key"
 $PLAINTEXT_CREDS = Join-Path $TargetDir "sqlserver_cred"
+
 
 # ============================================================================
 # Helper 1: Detect operating system
@@ -113,7 +115,6 @@ function ConvertTo-WindowsArgument {
 #   ReadOnly  -> Current user read-only
 #   ReadWrite -> Current user full control
 # ============================================================================
-
 function Set-PrivateFilePermission {
     param(
         [Parameter(Mandatory = $true)]
@@ -161,7 +162,6 @@ function Set-PrivateFilePermission {
 
 # ============================================================================
 # Helper 4: Execute OpenSSL
-#
 # Compatible with Windows PowerShell 5.1 and PowerShell 7
 # UTF-8 input is written directly to StandardInput.BaseStream.
 # Passwords are NOT passed through command-line arguments.
@@ -324,7 +324,6 @@ trust_server_certificate=$TRUST_SERVER_CERTIFICATE
     Set-PrivateFilePermission -Path $CREDS_ENC_FILE -Mode ReadOnly
     Write-Host "Encrypted credentials written to: $CREDS_ENC_FILE (owner-only permissions)"
 
-
     # ========================================================================
     # 4. Remove old plaintext credentials file.
     # ========================================================================
@@ -343,10 +342,10 @@ trust_server_certificate=$TRUST_SERVER_CERTIFICATE
     }
 
     Write-Host ""
-    Write-Host "Setup complete."
+    Write-Host "Setup complete successfully."
     Write-Host "Any script using run_sql_secure.ps1 will now decrypt these credentials automatically at runtime - no typing needed."
     Write-Host ""
-    Write-Host "IMPORTANT: back up $KEY_FILE somewhere safe (e.g., a password manager or vault)."
+    Write-Host "Back up $KEY_FILE somewhere safe (e.g., a password manager or vault)."
     Write-Host "If it is lost, $CREDS_ENC_FILE cannot be decrypted and this setup must be repeated."
     Write-Host ""
 } catch {

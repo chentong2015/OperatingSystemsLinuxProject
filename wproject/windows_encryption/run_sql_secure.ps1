@@ -13,7 +13,8 @@
 #   - All sensitive variables are `Remove` as soon as they are no longer needed.
 #   - Runs fully unattended - safe for scheduled execution.
 #
-# Usage:
+#
+# Usage (Step #2):
 #   ./run_sql_secure.ps1 <sql_file> [output_file]
 #   <sql_file>     Path to the .sql file to execute (relative to BASE_DIR, or an absolute path).
 #   [output_file]  Optional. Where to write the raw query results.
@@ -21,7 +22,7 @@
 #                  NOTE: if you plan to chain this into another script (e.g. list_cleanup_secure.ps1),
 #                  always pass an explicit output_file path so both scripts agree on its location.
 #
-# Example (called from another script):
+# Example:
 #   ./run_sql_secure.ps1 find_files_to_delete.sql /secure/db_creds/sql_output.log
 #   ./list_cleanup_secure.ps1 /secure/db_creds/sql_output.log
 # ---------------------------------------------------------------------------
@@ -157,20 +158,12 @@ try {
     Write-Host "Credentials decrypted successfully."
     Write-Host "Connecting to SQL Server: $SqlServerDb"
     Write-Host "Database: $SqlServerDbSrv"
-    Write-Host "User: $SqlServerUser"
-    Write-Host "Certificate: $TrustServerCertificate"
 
-    if (-not (Test-Path -LiteralPath $SqlFile -PathType Leaf)) {
-        Write-Error "Error: SQL file '$SqlFile' not found."
-        exit 5
-    }
-    # --- Check for sqlcmd ---
+    # --- Build sqlcmd arguments, dynamically control certificate validation ---
     if (-not (Get-Command sqlcmd -ErrorAction SilentlyContinue)) {
         Write-Error "Error: sqlcmd is not installed or not in PATH."
         exit 6
     }
-
-    # --- Build sqlcmd arguments, dynamically control certificate validation ---
     $sqlcmdArgs = @(
         "-S", $SqlServerDb
         "-d", $SqlServerDbSrv
@@ -182,7 +175,6 @@ try {
         "-b"
         "-r", "1"
     )
-
     if ($TrustServerCertificate -ieq "true") {
         $sqlcmdArgs += "-C"
     }
