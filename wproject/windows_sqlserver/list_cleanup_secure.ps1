@@ -53,7 +53,6 @@ if ($args.Count -lt 1) {
 
 $SQL_FILE = $args[0]
 $OUTPUT_FILE = "sql_output.log"
-$DELETED_FILES_LOG = "deleted_files.log"
 
 if (-not (Test-Path -LiteralPath $SQL_FILE -PathType Leaf)) {
     Write-Error "Error: SQL file '$SQL_FILE' not found."
@@ -95,6 +94,9 @@ if ($sqlcmd_exit_code -ne 0) {
 }
 Write-Host "SQL script executed successfully. Output saved to $OUTPUT_FILE"
 
+
+
+$DELETED_FILES_LOG = "deleted_files.log"
 
 # --- Create deleted files log if it doesn't exist ---
 if (-not (Test-Path -LiteralPath $DELETED_FILES_LOG -PathType Leaf)) {
