@@ -49,7 +49,7 @@ $CREDS_ENC_FILE = Join-Path $BASE_DIR "sqlserver_cred.enc"
 $KEY_FILE       = Join-Path $BASE_DIR ".cleanup.key"
 
 # --- Validate BASE_DIR before logging ---
-if ($BASE_DIR -clike "*shared-drive.location*") {
+if ($BASE_DIR -like "*shared-drive.location*") {
     Write-Error "BASE_DIR has not been configured. Please configure BASE_DIR."
     exit 1
 }
@@ -189,6 +189,7 @@ try {
         exit $sqlcmd_exit_code
     }
     Write-Host "SQL script executed successfully. Output saved to $OutputFile"
+    exit 0
 
 } catch {
     Write-Error $_.Exception.Message

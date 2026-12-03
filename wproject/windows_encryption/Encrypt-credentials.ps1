@@ -225,8 +225,7 @@ function Invoke-OpenSSL {
 
 if ($TargetDir -like "*shared-drive.location*") {
     [Console]::Error.WriteLine("ERROR: BASE_DIR has not been configured. Edit the BASE_DIR line near")
-    [Console]::Error.WriteLine("the top of $([System.IO.Path]::GetFileName($PSCommandPath)) - it must match BASE_DIR in run_sql_secure.ps1")
-    [Console]::Error.WriteLine("exactly (e.g. /firco_app/screeningpreparation/shared/work/db).")
+    [Console]::Error.WriteLine("It must match BASE_DIR in run_sql_secure.ps1 exactly")
     exit 1
 }
 
@@ -348,6 +347,7 @@ trust_server_certificate=$TRUST_SERVER_CERTIFICATE
     Write-Host "Back up $KEY_FILE somewhere safe (e.g., a password manager or vault)."
     Write-Host "If it is lost, $CREDS_ENC_FILE cannot be decrypted and this setup must be repeated."
     Write-Host ""
+    exit 0
 } catch {
     [Console]::Error.WriteLine("")
     [Console]::Error.WriteLine("ERROR: $($_.Exception.Message)")

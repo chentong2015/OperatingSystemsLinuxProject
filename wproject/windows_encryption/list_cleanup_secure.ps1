@@ -23,8 +23,9 @@
 
 # ============================ EDIT THIS ======================================
 $DELETION_DIR="C:\Users\chent5\Downloads\WLM\cleanup"
-# folder containing the actual data files to search/delete
-# (this is different from the secure creds folder used by run_sql_secure.ps1)
+# The folder containing the actual data files to search/delete.
+# It is different from the $BASE_DIR folder used by run_sql_secure.ps1
+# (e.g. <shared-drive.location>/work/db/)
 # =============================================================================
 
 $ErrorActionPreference = "Stop"
@@ -34,7 +35,7 @@ $DELETED_FILES_LOG = "deleted_files.log"
 
 if ($DELETION_DIR -eq "./") {
     Write-Host "ERROR: DELETION_DIR has not been configured."
-    Write-Host "Edit the DELETION_DIR line near and set it to the folder containing the data files (<shared-drive.location>/work/db/)."
+    Write-Host "Edit the DELETION_DIR line near and set it to the folder containing the data files."
     exit 1
 }
 if (-not (Test-Path -LiteralPath $DELETION_DIR -PathType Container)) {
